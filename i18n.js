@@ -344,7 +344,7 @@ window.TILT_I18N = {
       "premium.plan.lifetime.price": "99,99 € einmalig",
       "premium.plan.lifetime.normalPrice": "Normalpreis: 149,99 €",
       "premium.plan.lifetime.note": "einmaliger Kauf",
-      "premium.free.title": "Free",
+      "premium.free.title": "Kostenlos",
       "premium.free.kicker": "Zum Starten",
       "premium.free.cta": "Dauerhaft gratis",
       "premium.free.kids": "Bis zu 2 aktive Kinder.",

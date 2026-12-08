@@ -65,18 +65,113 @@
   <main class="legal-wrap container legal-page">
     <article class="card legal-intro">
       <h1 data-i18n="privacy.title">Politique de confidentialité</h1>
-      <p class="meta" data-i18n="privacy.last">Dernière mise à jour : 19 juillet 2026</p>
-      <p data-i18n="privacy.intro">Cette politique explique le traitement des informations par TILT dans l'app et sur ce site.</p>
+      <p class="meta" data-i18n="privacy.last">Dernière mise à jour : 8 décembre 2026</p>
+      <p data-i18n="privacy.intro">Cette politique explique quelles données personnelles les apps TILT (iPhone et Android) et ce site traitent, pourquoi, avec quels prestataires, pendant combien de temps, et quels sont vos droits.</p>
     </article>
 
-    <article class="card legal-section"><h2 data-i18n="privacy.s1t">Données collectées</h2><p data-i18n="privacy.s1d">TILT peut traiter des identifiants d'appareil, liens de jumelage, réglages de lieux, historique géofence et identifiants de notification.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s2t">Utilisation des données</h2><p data-i18n="privacy.s2d">Les données servent au jumelage, aux alertes d'entrée/sortie, à l'historique et au bon fonctionnement du service.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s3t">Partage</h2><p data-i18n="privacy.s3d">Nous ne vendons pas de données personnelles. Le partage est limité aux prestataires techniques nécessaires.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s4t">Conservation</h2><p data-i18n="privacy.s4d">Les données sont conservées uniquement le temps nécessaire à la fonctionnalité, la sécurité et l'assistance.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.analyticsTitle">Cookies de mesure d'audience</h2><p data-i18n="privacy.analyticsBody">Avec votre consentement, nous utilisons Google Analytics 4 (GA4) pour comprendre les visites et les pages consultées sur ce site. GA4 n'est pas chargé et aucun cookie de mesure d'audience n'est enregistré tant que vous n'avez pas choisi Accepter. Vous pouvez refuser ou retirer votre consentement à tout moment via les Paramètres des cookies dans le pied de page.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s5t">Vos choix</h2><p data-i18n="privacy.s5d">Vous pouvez supprimer des liens, des lieux, couper les notifications, retirer la localisation ou désinstaller l'app.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s6t">Enfants</h2><p data-i18n="privacy.s6d">TILT est destiné à un usage familial sous supervision parentale ou du tuteur.</p></article>
-    <article class="card legal-section"><h2 data-i18n="privacy.s7t">Contact</h2><p data-i18n="privacy.s7d">Questions confidentialité: contact@9h41.org</p></article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.c.t">Qui est responsable</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.c.p">TILT est édité par 9h41 (9h41.org). 9h41 décide des finalités et des moyens du traitement des données décrites ici et en est le responsable de traitement. Pour toute question ou demande relative à la vie privée, écrivez à contact@9h41.org.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.loc.t">La localisation reste sur le téléphone</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.loc.p1">TILT ne suit personne en continu et ne conserve aucun historique de déplacements. Sur le téléphone d'un enfant, l'app utilise en arrière-plan les services de localisation du téléphone, sur l'appareil lui-même, pour détecter quand il arrive dans un lieu enregistré par un parent ou en repart. Seul cet événement est envoyé à nos serveurs : l'identifiant du lieu, le type (arrivée ou départ), l'heure et la manière dont il a été détecté. Les apps n'envoient pas les coordonnées du téléphone avec ces événements.</p>
+        <p data-i18n="privacy.loc.p2">La localisation est aussi utilisée sur l'appareil pour centrer la carte lors de la création d'un lieu. Rechercher une adresse ou déplacer la carte envoie des requêtes au fournisseur de cartes de la plateforme (voir ci-dessous). L'autorisation de localisation est gérée par le téléphone et peut être retirée à tout moment dans ses réglages.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.data.t">Données que nous traitons</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.data.intro">TILT n'a ni compte, ni adresse e-mail, ni mot de passe. Selon l'usage, nous traitons :</p>
+        <ul>
+          <li data-i18n="privacy.data.1">Des données d'appareil et de jumelage : un identifiant aléatoire généré par l'app, un secret conservé dans le stockage sécurisé du téléphone pour signer les requêtes, le rôle du téléphone (parent ou enfant) et les liens entre téléphones parent et enfant créés en scannant un QR code (la caméra n'est utilisée que pour ce scan).</li>
+          <li data-i18n="privacy.data.2">Des prénoms et des lieux : le prénom ou le surnom donné à un enfant par un parent, et les lieux enregistrés par un parent (nom, position, rayon, enfants concernés, réglages de notification).</li>
+          <li data-i18n="privacy.data.3">Les événements d'arrivée et de départ, décrits ci-dessus, et l'historique qui en découle.</li>
+          <li data-i18n="privacy.data.4">Des données de notification : l'identifiant d'abonnement push et le contenu des alertes, qui comprend le prénom de l'enfant, le nom du lieu et le type d'événement (arrivée ou départ).</li>
+          <li data-i18n="privacy.data.5">Des données d'abonnement : le statut du forfait Premium du foyer parent et un identifiant d'achat. Le paiement est géré par l'App Store ou Google Play ; nous ne recevons aucune donnée de carte ou de compte bancaire.</li>
+          <li data-i18n="privacy.data.6">Des données techniques : rapports de plantage, événements d'erreur et de diagnostic (type d'erreur, version de l'app et du système, modèle d'appareil, identifiants de l'appareil ou du lieu concerné, mais aucune coordonnée) et événements d'usage.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.why.t">Finalités et bases légales</h2>
+      <div class="legal-body">
+        <ul>
+          <li data-i18n="privacy.why.1">Fournir le service (jumelage, lieux, alertes, historique, notifications push, forfait Premium) : exécution du contrat formé par nos Conditions d'utilisation. Sur le téléphone d'un enfant, le parent configure TILT dans le cadre de son autorité parentale.</li>
+          <li data-i18n="privacy.why.2">Assurer la fiabilité et la sécurité du service (rapports de plantage, diagnostics, prévention des abus, requêtes signées) : notre intérêt légitime.</li>
+          <li data-i18n="privacy.why.3">Statistiques d'usage dans les apps : notre intérêt légitime à comprendre quelles fonctions sont utilisées et à corriger les problèmes. Vous pouvez vous y opposer (voir Vos droits).</li>
+          <li data-i18n="privacy.why.4">Mesure d'audience de ce site avec Google Analytics : votre consentement, que vous pouvez retirer à tout moment.</li>
+          <li data-i18n="privacy.why.5">Obligations légales, par exemple répondre à une demande légale ou conserver les justificatifs d'achat.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.proc.t">Prestataires et lieux de traitement</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.proc.intro">Nous ne vendons pas de données personnelles et les apps ne contiennent aucune publicité. Nous faisons appel à ces prestataires pour faire fonctionner TILT :</p>
+        <ul>
+          <li data-i18n="privacy.proc.firebase">Google Firebase (Cloud Functions et Firestore) : notre serveur, qui stocke les données listées ci-dessus. Les Cloud Functions s'exécutent en europe-west3 (Francfort, Allemagne) et la base Firestore se trouve dans la multi-région européenne eur3.</li>
+          <li data-i18n="privacy.proc.crash">Firebase Crashlytics (Google), dans les deux apps : rapports de plantage avec modèle d'appareil, version du système et de l'app.</li>
+          <li data-i18n="privacy.proc.fa">Firebase Analytics (Google), dans l'app Android : données d'usage et d'appareil standard collectées par le SDK de Google.</li>
+          <li data-i18n="privacy.proc.posthog">PostHog, dans les deux apps : statistiques d'usage et événements de diagnostic, envoyés au point d'accès européen de PostHog (eu.i.posthog.com). L'enregistrement d'écran n'est pas utilisé dans les apps publiées.</li>
+          <li data-i18n="privacy.proc.onesignal">OneSignal, dans les deux apps : envoi des notifications push. Il reçoit l'identifiant d'abonnement push et le texte de l'alerte, qui comprend le prénom de l'enfant et le nom du lieu.</li>
+          <li data-i18n="privacy.proc.revenuecat">RevenueCat, dans les deux apps : gestion des achats Premium et du statut du forfait, à partir d'un identifiant d'utilisateur de l'app et des données d'achat du store. Notre serveur interroge aussi RevenueCat pour confirmer le statut du forfait.</li>
+          <li data-i18n="privacy.proc.maps">Cartes : sur iPhone, Apple Plans (MapKit) affiche la carte et gère les recherches ; sur Android, c'est Google Maps et Google Places. Le fournisseur de cartes reçoit les requêtes faites lorsque vous naviguez ou recherchez, avec des données techniques comme l'adresse IP.</li>
+          <li data-i18n="privacy.proc.stores">L'App Store d'Apple et Google Play traitent les téléchargements et les achats selon leurs propres politiques de confidentialité.</li>
+          <li data-i18n="privacy.proc.github">GitHub Pages héberge ce site et peut traiter des données techniques comme l'adresse IP des visiteurs.</li>
+          <li data-i18n="privacy.proc.ga">Google Analytics 4 sur ce site, uniquement après votre acceptation (voir Site web et cookies).</li>
+        </ul>
+        <p data-i18n="privacy.proc.transfer">Certains de ces prestataires sont établis hors de l'Union européenne. Lorsque des données sont transférées hors de l'Espace économique européen, le transfert s'appuie sur les garanties proposées par le prestataire, comme les clauses contractuelles types.</p>
+        <p data-i18n="privacy.proc.access">Des personnes autorisées chez 9h41 peuvent accéder aux données stockées sur notre serveur, via la console Firebase et un outil d'administration interne, pour l'assistance, l'exploitation et la sécurité.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.ret.t">Durée de conservation</h2>
+      <div class="legal-body">
+        <ul>
+          <li data-i18n="privacy.ret.1">Les événements d'arrivée et de départ reçoivent une date d'expiration 30 jours après l'événement, puis sont supprimés automatiquement. L'historique affiché dans l'app est limité aux 2 derniers jours avec l'offre gratuite et aux 7 derniers jours avec Premium.</li>
+          <li data-i18n="privacy.ret.2">Les jetons de validation des requêtes sont conservés 24 heures.</li>
+          <li data-i18n="privacy.ret.3">Les lieux, les prénoms des enfants et les données de jumelage sont conservés tant que la famille utilise TILT. Un parent peut supprimer des lieux et effacer l'historique d'un enfant dans l'app, et vous pouvez nous demander de supprimer vos données (voir Vos droits).</li>
+          <li data-i18n="privacy.ret.4">Les rapports de plantage, événements de diagnostic et d'usage sont conservés par les prestataires pendant une durée limitée ; les justificatifs d'achat sont conservés aussi longtemps que l'exigent les stores et la loi.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.rights.t">Vos droits</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.rights.p1">En vertu du RGPD, vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation ou la portabilité, vous opposer à un traitement fondé sur l'intérêt légitime et retirer un consentement donné. Vous pouvez aussi introduire une réclamation auprès de l'autorité de protection des données de votre pays.</p>
+        <p data-i18n="privacy.rights.p2">Pour exercer un droit, écrivez à contact@9h41.org. Nous pouvons demander des informations indiquant l'appareil ou la famille concernés, et nous répondons dans un délai d'un mois. Dans l'app, vous pouvez aussi modifier ou supprimer des lieux, effacer l'historique, retirer les autorisations de localisation et de notification dans les réglages du téléphone, ou désinstaller l'app.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.kids.t">Enfants</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.kids.p1">TILT s'adresse aux familles. Un parent ou un représentant légal installe et gère TILT, le configure sur le téléphone de l'enfant dans le cadre de son autorité parentale, et se charge d'informer l'enfant et de disposer des autorisations requises là où il vit. Les enfants ne créent pas de compte et on ne leur demande pas d'adresse e-mail.</p>
+        <p data-i18n="privacy.kids.p2">Les données d'un enfant servent uniquement à faire fonctionner le service décrit dans cette politique ; elles ne sont ni utilisées pour la publicité ni vendues. Un parent peut à tout moment arrêter tout traitement sur le téléphone de l'enfant en retirant l'autorisation de localisation ou en désinstallant l'app.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.web.t">Site web et cookies</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.web.p1">Avec votre consentement, nous utilisons Google Analytics 4 pour comprendre les visites et les pages consultées sur ce site. Google Analytics n'est pas chargé et aucun cookie d'analyse (_ga) n'est enregistré tant que vous n'avez pas choisi Accepter. Vous pouvez refuser ou retirer votre consentement à tout moment via Réglages des cookies dans le pied de page : les cookies d'analyse sont alors supprimés et Google Analytics n'est plus utilisé. Votre choix est conservé dans votre navigateur (stockage local).</p>
+        <p data-i18n="privacy.web.p2">Si vous arrivez par un lien de campagne (paramètres utm), ces valeurs sont conservées dans votre navigateur le temps de la session et ajoutées aux liens App Store et Google Play, afin que nous sachions quel lien a mené à une installation. Ce site n'utilise aucun autre cookie ni police de caractères tierce.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.chg.t">Modifications</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.chg.p">Nous pouvons mettre à jour cette politique. La date en haut indique la dernière version.</p>
+      </div>
+    </article>
+    <article class="card legal-section">
+      <h2 data-i18n="privacy.contact.t">Contact</h2>
+      <div class="legal-body">
+        <p data-i18n="privacy.contact.p">Pour toute question sur la vie privée ou pour exercer vos droits, écrivez à : contact@9h41.org</p>
+      </div>
+    </article>
   </main>
 
   <footer class="footer">

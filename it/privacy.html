@@ -83,7 +83,7 @@
     <article class="card legal-section">
       <h2 data-i18n="privacy.loc.t">La posizione resta sul telefono</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.loc.p1">TILT non segue nessuno in modo continuo e non conserva alcuna cronologia degli spostamenti. Sul telefono di un bambino o ragazzo, l'app usa in background i servizi di localizzazione del telefono, sul dispositivo stesso, per rilevare quando arriva in un luogo salvato da un genitore o lo lascia. Solo questo evento viene inviato ai nostri server: l'identificativo del luogo, se si tratta di un arrivo o di una partenza, l'ora e come è stato rilevato. Le app non inviano le coordinate del telefono insieme a questi eventi.</p>
+        <p data-i18n="privacy.loc.p1">TILT non segue nessuno in modo continuo e non conserva alcuna cronologia degli spostamenti. Sul telefono di un bambino o ragazzo, l'app usa in background i servizi di localizzazione del telefono, sul dispositivo stesso, per rilevare quando arriva in un luogo salvato in TILT o lo lascia. Ai nostri server viene inviato l'evento risultante (identificativo del telefono del figlio, identificativo dell'evento, identificativo del luogo, arrivo o partenza, ora e come è stato rilevato) e un rapporto sullo stato del dispositivo (vedi sotto). Le app non inviano né le coordinate né gli indirizzi del telefono insieme a questi eventi.</p>
         <p data-i18n="privacy.loc.p2">La posizione viene usata sul dispositivo anche per centrare la mappa quando si crea un luogo. Cercare un indirizzo o spostare la mappa invia richieste al fornitore di mappe della piattaforma (vedi sotto). Il permesso di localizzazione è gestito dal telefono e può essere revocato in qualsiasi momento nelle sue impostazioni.</p>
       </div>
     </article>
@@ -92,12 +92,13 @@
       <div class="legal-body">
         <p data-i18n="privacy.data.intro">TILT non ha account, indirizzo e-mail né password. A seconda dell'uso, trattiamo:</p>
         <ul>
-          <li data-i18n="privacy.data.1">Dati del dispositivo e dell'abbinamento: un identificativo casuale generato dall'app, un segreto conservato nell'archivio sicuro del telefono per firmare le richieste, il ruolo del telefono (genitore o figlio) e i collegamenti tra telefoni genitore e figlio creati scansionando un codice QR (la fotocamera serve solo per questa scansione).</li>
-          <li data-i18n="privacy.data.2">Nomi e luoghi: il nome o il soprannome che un genitore dà a un figlio e i luoghi che il genitore salva (nome, posizione, raggio, figli interessati, impostazioni di notifica).</li>
+          <li data-i18n="privacy.data.1">Dati del dispositivo e dell'abbinamento: un identificativo casuale generato dall'app, un segreto emesso dal nostro server e conservato sia sui nostri server sia nell'archivio sicuro del telefono per firmare le richieste, il ruolo del telefono (genitore o figlio) e i collegamenti tra telefoni genitore e figlio creati scansionando un codice QR (la fotocamera serve solo per questa scansione).</li>
+          <li data-i18n="privacy.data.2">Nomi e luoghi: il nome o il soprannome che un genitore dà a un figlio e i luoghi salvati da un genitore o, dove l'app lo consente, dal figlio (nome, posizione, raggio, figli interessati, impostazioni di notifica).</li>
           <li data-i18n="privacy.data.3">Gli eventi di arrivo e partenza, descritti sopra, e la cronologia che ne deriva.</li>
-          <li data-i18n="privacy.data.4">Dati di notifica: l'identificativo di iscrizione push e il contenuto degli avvisi, che comprende il nome del figlio, il nome del luogo e se si tratta di un arrivo o di una partenza.</li>
-          <li data-i18n="privacy.data.5">Dati del piano: lo stato del piano Premium della famiglia del genitore e un identificativo di acquisto. Il pagamento è gestito da App Store o Google Play; non riceviamo dati di carta o bancari.</li>
-          <li data-i18n="privacy.data.6">Dati tecnici: segnalazioni di arresti anomali, eventi di errore e diagnostica (tipo di errore, versione di app e sistema, modello del dispositivo, identificativi del dispositivo o del luogo interessato, ma nessuna coordinata) ed eventi di utilizzo.</li>
+          <li data-i18n="privacy.data.4">Dati di notifica: l'identificativo di iscrizione push e il contenuto degli avvisi (nome del figlio, nome del luogo, arrivo o partenza e ora), insieme a identificativi interni del figlio e del luogo.</li>
+          <li data-i18n="privacy.data.5">Dati del piano: lo stato del piano Premium della famiglia del genitore (piano, date di scadenza e di verifica) e un identificativo utente dell'app presso RevenueCat, che è l'identificativo del telefono del genitore. Il pagamento è gestito da App Store o Google Play; non riceviamo dati di carta o bancari.</li>
+          <li data-i18n="privacy.data.6">Dati tecnici: segnalazioni di arresti anomali, eventi di errore, diagnostica e utilizzo (tipo di errore, versione di app e sistema, modello del dispositivo, identificativi interni del dispositivo o del luogo interessato e, per i controlli di posizione, valori tecnici di qualità della localizzazione come la precisione GPS o la distanza dal centro di un luogo salvato, ma mai coordinate o indirizzi), e log tecnici del nostro backend (identificativi di dispositivo, luogo e iscrizione, dati della richiesta come l'indirizzo IP).</li>
+          <li data-i18n="privacy.data.7">Rapporto sullo stato del dispositivo: inviato da entrambe le app perché i genitori possano verificare che TILT funzioni: stato dei permessi di localizzazione e notifica, numero di luoghi configurati, monitorati e in attesa, versione dell'app, piattaforma, modello del dispositivo e date dell'ultima attività.</li>
         </ul>
       </div>
     </article>
@@ -106,49 +107,52 @@
       <div class="legal-body">
         <ul>
           <li data-i18n="privacy.why.1">Fornire il servizio (abbinamento, luoghi, avvisi, cronologia, notifiche push, piano Premium): esecuzione del contratto costituito dai nostri Termini. Sul telefono di un figlio, il genitore configura TILT nell'esercizio della propria responsabilità genitoriale.</li>
-          <li data-i18n="privacy.why.2">Mantenere il servizio affidabile e sicuro (segnalazioni di arresti anomali, diagnostica, prevenzione degli abusi, richieste firmate): il nostro legittimo interesse.</li>
-          <li data-i18n="privacy.why.3">Analisi di utilizzo nelle app: il nostro legittimo interesse a capire quali funzioni sono usate e a risolvere i problemi. Puoi opporti (vedi I tuoi diritti).</li>
-          <li data-i18n="privacy.why.4">Misurazione del pubblico di questo sito con Google Analytics: il tuo consenso, che puoi revocare in qualsiasi momento.</li>
-          <li data-i18n="privacy.why.5">Obblighi di legge, ad esempio rispondere a una richiesta legittima o conservare le ricevute di acquisto.</li>
+          <li data-i18n="privacy.why.2">Mantenere il servizio affidabile e sicuro (segnalazioni di arresti anomali, diagnostica, log, prevenzione degli abusi, richieste firmate): il nostro legittimo interesse.</li>
+          <li data-i18n="privacy.why.3">Analisi di utilizzo nelle app (PostHog e, su Android, Firebase Analytics): il nostro legittimo interesse a capire quali funzioni sono usate e a risolvere i problemi. Puoi opporti (vedi I tuoi diritti).</li>
+          <li data-i18n="privacy.why.4">Misurazione dell'audience di questo sito con Google Analytics: il tuo consenso, che puoi revocare in qualsiasi momento. La revoca non pregiudica i trattamenti già effettuati.</li>
+          <li data-i18n="privacy.why.5">Obblighi di legge, ad esempio rispondere a una richiesta legittima delle autorità o conservare le ricevute di acquisto.</li>
         </ul>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.proc.t">Fornitori e dove trattano i dati</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.proc.intro">Non vendiamo dati personali e le app non contengono pubblicità. Per far funzionare TILT usiamo questi fornitori:</p>
+        <p data-i18n="privacy.proc.intro">Non vendiamo dati personali e le app non mostrano pubblicità. Per far funzionare TILT usiamo questi fornitori, che agiscono per nostro conto secondo i loro termini di trattamento dei dati:</p>
         <ul>
-          <li data-i18n="privacy.proc.firebase">Google Firebase (Cloud Functions e Firestore): il nostro backend, che conserva i dati elencati sopra. Le Cloud Functions girano in europe-west3 (Francoforte, Germania) e il database Firestore si trova nella multi-regione europea eur3.</li>
-          <li data-i18n="privacy.proc.crash">Firebase Crashlytics (Google), in entrambe le app: segnalazioni di arresti anomali con modello del dispositivo, versione del sistema e dell'app.</li>
-          <li data-i18n="privacy.proc.fa">Firebase Analytics (Google), nell'app Android: dati standard di utilizzo e del dispositivo raccolti dall'SDK di Google.</li>
-          <li data-i18n="privacy.proc.posthog">PostHog, in entrambe le app: analisi di utilizzo ed eventi di diagnostica, inviati all'endpoint europeo di PostHog (eu.i.posthog.com). Nelle app pubblicate non si usa la registrazione dello schermo.</li>
-          <li data-i18n="privacy.proc.onesignal">OneSignal, in entrambe le app: consegna le notifiche push. Riceve l'identificativo di iscrizione push e il testo dell'avviso, che comprende il nome del figlio e il nome del luogo.</li>
-          <li data-i18n="privacy.proc.revenuecat">RevenueCat, in entrambe le app: gestisce gli acquisti Premium e lo stato del piano, con un identificativo utente dell'app e i dati di acquisto dello store. Il nostro backend interroga anche RevenueCat per confermare lo stato del piano.</li>
+          <li data-i18n="privacy.proc.firebase">Google Firebase e Google Cloud (Cloud Functions, Firestore, Cloud Tasks; Firebase Authentication solo per il nostro strumento di amministrazione): il nostro backend, che conserva i dati elencati sopra. Le Cloud Functions girano in europe-west3 (Francoforte, Germania) e il database Firestore si trova nella multi-regione europea eur3.</li>
+          <li data-i18n="privacy.proc.crash">Firebase Crashlytics (Google), in entrambe le app, con Firebase Installations: segnalazioni di arresti anomali con modello del dispositivo, versione del sistema, versione dell'app e identificativo di installazione. Google indica 90 giorni di conservazione per i dati sugli arresti anomali.</li>
+          <li data-i18n="privacy.proc.fa">Firebase Analytics (Google), nell'app Android: dati standard di utilizzo e del dispositivo. Nelle versioni attuali può raccogliere anche l'identificativo pubblicitario del dispositivo. Non lo usiamo per la pubblicità e una prossima versione dell'app disattiva questa raccolta.</li>
+          <li data-i18n="privacy.proc.posthog">PostHog, in entrambe le app: analisi di utilizzo, eventi del ciclo di vita dell'app ed eventi di diagnostica, inviati all'endpoint europeo di PostHog (eu.i.posthog.com). Gli eventi sono collegati a un identificativo di installazione casuale e possono includere l'identificativo interno del telefono o del luogo; PostHog riceve indirizzo IP, modello del dispositivo, versione del sistema, lingua e fuso orario. Su Android viene registrata la campagna (valori utm) dell'installazione da Google Play. Nelle app pubblicate non si usa la registrazione dello schermo.</li>
+          <li data-i18n="privacy.proc.onesignal">OneSignal, in entrambe le app: consegna le notifiche push. Riceve l'identificativo di iscrizione push, il testo dell'avviso e i dati allegati (nome del figlio, nome del luogo, identificativi interni, ora), i riepiloghi degli avvisi ritardati che elencano luoghi e orari e le richieste di upgrade che riportano il nome del figlio. L'SDK raccoglie anche modello del dispositivo, sistema, lingua, fuso orario e indirizzo IP.</li>
+          <li data-i18n="privacy.proc.revenuecat">RevenueCat, in entrambe le app: gestisce gli acquisti Premium e lo stato del piano, con l'identificativo del telefono del genitore come identificativo utente dell'app e i dati di acquisto dello store. Il nostro backend interroga anche RevenueCat per confermare lo stato del piano.</li>
           <li data-i18n="privacy.proc.maps">Mappe: su iPhone, Apple Mappe (MapKit) mostra la mappa e gestisce le ricerche; su Android lo fanno Google Maps e Google Places. Il fornitore di mappe riceve le richieste fatte quando navighi o cerchi, con dati tecnici come l'indirizzo IP.</li>
+          <li data-i18n="privacy.proc.play">Servizi Google Play su Android: Play Install Referrer (quale campagna ha portato all'installazione), Play In-App Review e il geocoder di Android.</li>
           <li data-i18n="privacy.proc.stores">App Store di Apple e Google Play trattano download e acquisti secondo le proprie informative sulla privacy.</li>
           <li data-i18n="privacy.proc.github">GitHub Pages ospita questo sito e può trattare dati tecnici come l'indirizzo IP dei visitatori.</li>
           <li data-i18n="privacy.proc.ga">Google Analytics 4 su questo sito, solo dopo la tua accettazione (vedi Sito web e cookie).</li>
         </ul>
-        <p data-i18n="privacy.proc.transfer">Alcuni di questi fornitori hanno sede fuori dall'Unione europea. Quando i dati sono trasferiti fuori dallo Spazio economico europeo, il trasferimento si basa sulle garanzie offerte dal fornitore, come le clausole contrattuali tipo.</p>
-        <p data-i18n="privacy.proc.access">Persone autorizzate di 9h41 possono accedere ai dati conservati nel nostro backend, tramite la console Firebase e uno strumento di amministrazione interno, per assistenza, gestione e sicurezza.</p>
+        <p data-i18n="privacy.proc.transfer">Google, OneSignal, RevenueCat, PostHog, GitHub e Apple hanno sede negli Stati Uniti. I trasferimenti di dati verso di loro sono coperti dalle clausole contrattuali tipo dei loro termini di trattamento dei dati e dal quadro UE-USA per la protezione dei dati (Data Privacy Framework) quando il fornitore vi aderisce. I dati del nostro backend e i dati di analisi di PostHog sono conservati nell'Unione europea.</p>
+        <p data-i18n="privacy.proc.logs">I log tecnici del nostro backend sono conservati da Google Cloud per il periodo stabilito nella sua configurazione dei log.</p>
+        <p data-i18n="privacy.proc.access">Persone autorizzate di 9h41 possono accedere ai dati conservati nel nostro backend, tramite la console Firebase e uno strumento di amministrazione interno, per assistenza, gestione e sicurezza. Lo strumento mostra i nomi dei figli, i nomi e le posizioni dei luoghi su una mappa e i modelli dei dispositivi.</p>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.ret.t">Conservazione</h2>
       <div class="legal-body">
         <ul>
-          <li data-i18n="privacy.ret.1">Gli eventi di arrivo e partenza ricevono una data di scadenza 30 giorni dopo l'evento e poi vengono eliminati automaticamente. La cronologia mostrata nell'app è limitata agli ultimi 2 giorni con il piano gratuito e agli ultimi 7 giorni con Premium.</li>
-          <li data-i18n="privacy.ret.2">I token di convalida delle richieste vengono conservati per 24 ore.</li>
-          <li data-i18n="privacy.ret.3">Luoghi, nomi dei figli e dati di abbinamento vengono conservati finché la famiglia usa TILT. Un genitore può eliminare luoghi e cancellare la cronologia di un figlio nell'app, e puoi chiederci di eliminare i tuoi dati (vedi I tuoi diritti).</li>
-          <li data-i18n="privacy.ret.4">Segnalazioni di arresti anomali, eventi di diagnostica e di utilizzo sono conservati dai fornitori per un periodo limitato; le ricevute di acquisto per il tempo richiesto da store e legge.</li>
+          <li data-i18n="privacy.ret.1">Gli eventi di arrivo e partenza vengono eliminati automaticamente 30 giorni dopo l'evento. L'app mostra gli ultimi 2 giorni con il piano gratuito e gli ultimi 7 giorni con Premium, ma gli eventi sono conservati per 30 giorni.</li>
+          <li data-i18n="privacy.ret.2">I token di convalida delle richieste vengono eliminati automaticamente dopo 24 ore. I codici di abbinamento sono validi 10 minuti.</li>
+          <li data-i18n="privacy.ret.3">Gli altri dati (famiglia, dispositivi, luoghi, ultimo stato di ogni figlio in ogni luogo, gruppi di notifiche in attesa) sono conservati finché la famiglia non ci chiede di eliminarli. Cancellare la cronologia di un figlio nell'app rimuove gli eventi mostrati, non questi altri dati. Per far eliminare tutto, scrivici (vedi I tuoi diritti).</li>
+          <li data-i18n="privacy.ret.4">I fornitori conservano dati di diagnostica, utilizzo e log secondo le impostazioni di conservazione dei nostri account presso di loro; le ricevute di acquisto per il tempo richiesto da store e legge.</li>
         </ul>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.rights.t">I tuoi diritti</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.rights.p1">Ai sensi del GDPR puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione o la portabilità, opporti al trattamento basato sul legittimo interesse e revocare un consenso dato. Puoi anche proporre reclamo all'autorità per la protezione dei dati del tuo paese.</p>
-        <p data-i18n="privacy.rights.p2">Per esercitare un diritto, scrivi a contact@9h41.org. Possiamo chiedere informazioni che indichino a quale dispositivo o famiglia si riferisce la richiesta, e rispondiamo entro un mese. Nell'app puoi anche modificare o eliminare luoghi, cancellare la cronologia, revocare i permessi di localizzazione e notifica nelle impostazioni del telefono o disinstallare l'app.</p>
+        <p data-i18n="privacy.rights.p1">Ai sensi del GDPR puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione o la portabilità, opporti al trattamento basato sul legittimo interesse e revocare un consenso dato (senza pregiudicare i trattamenti precedenti). Puoi proporre reclamo alla CNIL (Francia) o all'autorità per la protezione dei dati del tuo paese.</p>
+        <p data-i18n="privacy.rights.p2">Per esercitare un diritto, scrivi a contact@9h41.org. Possiamo chiedere informazioni che indichino a quale dispositivo o famiglia si riferisce la richiesta, e rispondiamo entro un mese. Nell'app puoi anche modificare o eliminare luoghi, revocare i permessi di localizzazione e notifica nelle impostazioni del telefono o disinstallare l'app.</p>
+        <p data-i18n="privacy.rights.p3">Fornire i dati non è un obbligo di legge. Senza il permesso di localizzazione sul telefono di un figlio, TILT non può rilevare arrivi e partenze; senza il permesso di notifica, i genitori non ricevono avvisi. Non viene presa alcuna decisione con effetti giuridici con mezzi automatizzati.</p>
       </div>
     </article>
     <article class="card legal-section">
@@ -156,13 +160,14 @@
       <div class="legal-body">
         <p data-i18n="privacy.kids.p1">TILT è pensato per le famiglie. Un genitore o tutore legale installa e gestisce TILT, lo configura sul telefono del figlio nell'esercizio della responsabilità genitoriale ed è responsabile di informare il figlio e di avere i permessi richiesti dove vive. I minori non creano account e non viene chiesto loro un indirizzo e-mail.</p>
         <p data-i18n="privacy.kids.p2">I dati di un minore sono usati solo per far funzionare il servizio descritto in questa informativa; non sono usati per la pubblicità e non sono venduti. Un genitore può in qualsiasi momento interrompere ogni trattamento sul telefono del figlio revocando il permesso di localizzazione o disinstallando l'app.</p>
+        <p data-i18n="privacy.kids.p3">In alcuni paesi, come la Francia (15 anni), un adolescente che ha superato l'età del consenso digitale esercita da sé i propri diritti e può scriverci direttamente. Chiediamo ai genitori di informare il proprio figlio adolescente su TILT.</p>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.web.t">Sito web e cookie</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.web.p1">Con il tuo consenso usiamo Google Analytics 4 per capire le visite e le pagine visualizzate su questo sito. Google Analytics non viene caricato e nessun cookie di analisi (_ga) viene salvato finché non scegli Accetta. Puoi rifiutare o revocare il consenso in qualsiasi momento da Impostazioni cookie nel piè di pagina: i cookie di analisi vengono eliminati e Google Analytics non viene più usato. La tua scelta è salvata nel browser (archiviazione locale).</p>
-        <p data-i18n="privacy.web.p2">Se arrivi da un link di campagna (parametri utm), questi valori restano nel tuo browser solo per la sessione e vengono aggiunti ai link di App Store e Google Play, per sapere quale link ha portato a un'installazione. Questo sito non usa altri cookie né caratteri di terze parti.</p>
+        <p data-i18n="privacy.web.p1">Con il tuo consenso usiamo Google Analytics 4 per capire le visite e le pagine visualizzate su questo sito; in quel caso vede anche l'indirizzo della pagina, compresi gli eventuali parametri utm. Google Analytics non viene caricato e nessun cookie di analisi (_ga) viene salvato finché non scegli Accetta. Puoi rifiutare o revocare il consenso in qualsiasi momento da Impostazioni dei cookie nel piè di pagina: i cookie di analisi vengono eliminati e Google Analytics non viene più usato. La tua scelta è salvata nel browser (archiviazione locale).</p>
+        <p data-i18n="privacy.web.p2">Se arrivi da un link di campagna (parametri utm), questi valori restano nell'indirizzo delle pagine che visiti su questo sito e vengono aggiunti ai link di App Store e Google Play, per sapere quale link ha portato a un'installazione. Per questo nulla viene salvato nel tuo browser. Se installi l'app Android da Google Play, l'app registra i valori della campagna nelle sue analisi. Questo sito non usa altri cookie né caratteri di terze parti.</p>
       </div>
     </article>
     <article class="card legal-section">

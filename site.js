@@ -7,7 +7,6 @@
   const APP_STORE_PROVIDER_ID = "";
 
   const GA_MEASUREMENT_ID = "G-ZT14P7S77B";
-  const CAMPAIGN_STORAGE_KEY = "tilt.campaign";
   const CAMPAIGN_FIELDS = ["source", "medium", "campaign", "content"];
   const CAMPAIGN_DEFAULTS = { source: "website", medium: "referral" };
 
@@ -17,17 +16,8 @@
     return value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9_-]/g, "").slice(0, 64);
   }
 
-  function readStoredCampaign() {
-    try {
-      const stored = JSON.parse(window.sessionStorage.getItem(CAMPAIGN_STORAGE_KEY) || "{}");
-      return stored && typeof stored === "object" ? stored : {};
-    } catch (error) {
-      return {};
-    }
-  }
-
-  // utm_* values in the URL win and are kept for the rest of the session (language switch,
-  // Premium page...). Without any, the session's earlier values apply, then the defaults.
+  // utm_* values of the current URL, sanitised. Nothing is stored: the values travel in the
+  // address of internal links, and the store links are built from this page's URL only.
   function currentCampaign() {
     const fromUrl = {};
     CAMPAIGN_FIELDS.forEach((field) => {
@@ -35,29 +25,38 @@
       if (value) fromUrl[field] = value;
     });
 
-    let campaign = fromUrl;
-    if (Object.keys(fromUrl).length > 0) {
-      try {
-        window.sessionStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(fromUrl));
-      } catch (error) {
-        // Storage can be unavailable (private mode); the values still apply to this page.
-      }
-    } else {
-      campaign = readStoredCampaign();
-    }
-
     const result = {};
     CAMPAIGN_FIELDS.forEach((field) => {
-      const value = sanitizeCampaignValue(campaign[field] || "") || CAMPAIGN_DEFAULTS[field] || "";
+      const value = fromUrl[field] || CAMPAIGN_DEFAULTS[field] || "";
       if (value) result[field] = value;
     });
-    return result;
+    return { fromUrl, effective: result };
+  }
+
+  // Keep the visitor's own utm values on links to other pages of this site (language switch,
+  // Premium, Privacy, Terms, Home) so they survive navigation without any storage.
+  function carryCampaignOnInternalLinks(fromUrl) {
+    if (Object.keys(fromUrl).length === 0) return;
+    document.querySelectorAll("a[href]").forEach((link) => {
+      if (link.dataset.store) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+      let url;
+      try {
+        url = new URL(href, window.location.href);
+      } catch (error) {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+      Object.keys(fromUrl).forEach((field) => url.searchParams.set("utm_" + field, fromUrl[field]));
+      link.setAttribute("href", url.pathname + url.search + url.hash);
+    });
   }
 
   function applyStoreCampaign() {
     const links = document.querySelectorAll("a[data-store]");
     if (links.length === 0) return;
-    const campaign = currentCampaign();
+    const campaign = currentCampaign().effective;
 
     links.forEach((link) => {
       if (!link.dataset.baseHref) link.dataset.baseHref = link.getAttribute("href");
@@ -147,8 +146,25 @@
     deleteAnalyticsCookies();
   }
 
+  function readConsent() {
+    try {
+      return window.localStorage.getItem("tilt.analyticsConsent");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeConsent(value) {
+    try {
+      if (value === null) writeConsent(null);
+      else window.localStorage.setItem("tilt.analyticsConsent", value);
+    } catch (error) {
+      // Storage blocked: the choice applies to this page view only.
+    }
+  }
+
   function buildConsentBanner() {
-    const consent = window.localStorage.getItem("tilt.analyticsConsent");
+    const consent = readConsent();
     if (consent === "accepted") {
       loadAnalytics();
       return;
@@ -162,11 +178,11 @@
     if (!banner) return;
 
     banner.querySelector('[data-consent-action="decline"]')?.addEventListener("click", () => {
-      window.localStorage.setItem("tilt.analyticsConsent", "declined");
+      writeConsent("declined");
       banner.remove();
     });
     banner.querySelector('[data-consent-action="accept"]')?.addEventListener("click", () => {
-      window.localStorage.setItem("tilt.analyticsConsent", "accepted");
+      writeConsent("accepted");
       loadAnalytics();
       banner.remove();
     });
@@ -179,7 +195,7 @@
       link.addEventListener("click", (event) => {
         event.preventDefault();
         stopAnalytics();
-        window.localStorage.removeItem("tilt.analyticsConsent");
+        writeConsent(null);
         window.location.reload();
       });
     });
@@ -187,6 +203,7 @@
 
   applyDevicePlatform();
   applyStoreCampaign();
+  carryCampaignOnInternalLinks(currentCampaign().fromUrl);
   bindConsentSettings();
   buildConsentBanner();
 })();

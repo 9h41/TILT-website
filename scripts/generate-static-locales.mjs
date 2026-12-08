@@ -72,8 +72,15 @@ function loadI18n() {
 
 const i18n = loadI18n();
 
+const missingKeys = new Set();
+
 function t(locale, key) {
-  return i18n.strings[locale]?.[key] ?? i18n.strings.en[key] ?? key;
+  const value = i18n.strings[locale]?.[key];
+  if (value === undefined) {
+    missingKeys.add(`${locale}:${key}`);
+    return i18n.strings.en[key] ?? key;
+  }
+  return value;
 }
 
 function htmlEscape(value) {
@@ -372,4 +379,8 @@ function writeSitemap() {
 
 writeLocalizedPages();
 writeSitemap();
+if (missingKeys.size > 0) {
+  console.error(`Missing translations (English used instead):\n${[...missingKeys].join("\n")}`);
+  process.exitCode = 1;
+}
 console.log(`Generated ${i18n.supported.length * pages.length} localized HTML pages and sitemap.xml.`);

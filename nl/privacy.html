@@ -83,7 +83,7 @@
     <article class="card legal-section">
       <h2 data-i18n="privacy.loc.t">De locatie blijft op de telefoon</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.loc.p1">TILT volgt niemand continu en bewaart geen locatiegeschiedenis. Op de telefoon van een kind gebruikt de app op de achtergrond de locatiediensten van de telefoon, op het toestel zelf, om te detecteren wanneer de telefoon aankomt bij of vertrekt van een plek die een ouder heeft opgeslagen. Alleen die gebeurtenis wordt naar onze servers gestuurd: de plekidentificatie, of het een aankomst of vertrek is, het tijdstip en hoe het is gedetecteerd. De apps sturen de coördinaten van de telefoon niet mee met deze gebeurtenissen.</p>
+        <p data-i18n="privacy.loc.p1">TILT volgt niemand continu en bewaart geen locatiegeschiedenis. Op de telefoon van een kind gebruikt de app op de achtergrond de locatiediensten van de telefoon, op het toestel zelf, om te detecteren wanneer de telefoon aankomt bij of vertrekt van een plek die in TILT is opgeslagen. Naar onze servers wordt de resulterende gebeurtenis gestuurd (identificatie van de kindertelefoon, identificatie van de gebeurtenis, identificatie van de plek, aankomst of vertrek, tijdstip en hoe het is gedetecteerd) en een toestelstatusrapport (zie hieronder). De apps sturen met deze gebeurtenissen geen coördinaten of adressen van de telefoon mee.</p>
         <p data-i18n="privacy.loc.p2">De locatie wordt op het toestel ook gebruikt om de kaart te centreren bij het aanmaken van een plek. Een adres zoeken of de kaart verschuiven stuurt verzoeken naar de kaartaanbieder van het platform (zie hieronder). De locatietoestemming wordt door de telefoon beheerd en kan op elk moment in de instellingen worden ingetrokken.</p>
       </div>
     </article>
@@ -92,12 +92,13 @@
       <div class="legal-body">
         <p data-i18n="privacy.data.intro">TILT heeft geen account, e-mailadres of wachtwoord. Afhankelijk van het gebruik verwerken we:</p>
         <ul>
-          <li data-i18n="privacy.data.1">Toestel- en koppelgegevens: een willekeurige identificatie die de app aanmaakt, een geheim in de beveiligde opslag van de telefoon om verzoeken te ondertekenen, de rol van de telefoon (ouder of kind) en de koppelingen tussen ouder- en kindtelefoons die ontstaan door een QR-code te scannen (de camera wordt alleen daarvoor gebruikt).</li>
-          <li data-i18n="privacy.data.2">Namen en plekken: de voornaam of bijnaam die een ouder aan een kind geeft en de plekken die een ouder opslaat (naam, positie, straal, betrokken kinderen, meldingsinstellingen).</li>
+          <li data-i18n="privacy.data.1">Toestel- en koppelgegevens: een willekeurige identificatie die de app aanmaakt, een geheim dat door onze server wordt uitgegeven en zowel op onze servers als in de beveiligde opslag van de telefoon staat om verzoeken te ondertekenen, de rol van de telefoon (ouder of kind) en de koppelingen tussen ouder- en kindtelefoons die ontstaan door een QR-code te scannen (de camera wordt alleen daarvoor gebruikt).</li>
+          <li data-i18n="privacy.data.2">Namen en plekken: de voornaam of bijnaam die een ouder aan een kind geeft en de plekken die een ouder of, waar de app dat toestaat, het kind opslaat (naam, positie, straal, betrokken kinderen, meldingsinstellingen).</li>
           <li data-i18n="privacy.data.3">Aankomst- en vertrekgebeurtenissen, zoals hierboven beschreven, en de geschiedenis die daaruit ontstaat.</li>
-          <li data-i18n="privacy.data.4">Meldingsgegevens: de push-abonnementsidentificatie en de inhoud van de meldingen, met de naam van het kind, de pleknaam en of het een aankomst of vertrek is.</li>
-          <li data-i18n="privacy.data.5">Abonnementsgegevens: de Premium-status van het huishouden van de ouder en een aankoopidentificatie. De betaling zelf verloopt via de App Store of Google Play; wij ontvangen geen kaart- of bankgegevens.</li>
-          <li data-i18n="privacy.data.6">Technische gegevens: crashrapporten, fout- en diagnosegebeurtenissen (soort fout, app- en systeemversie, toestelmodel en identificaties van het betrokken toestel of de plek, maar geen coördinaten) en gebruiksgebeurtenissen.</li>
+          <li data-i18n="privacy.data.4">Meldingsgegevens: de push-abonnementsidentificatie en de inhoud van de meldingen (naam van het kind, pleknaam, aankomst of vertrek en tijdstip), samen met interne identificaties van het kind en de plek.</li>
+          <li data-i18n="privacy.data.5">Plangegevens: de Premium-status van het huishouden van de ouder (plan, verloop- en controledatum) en een app-gebruikersidentificatie bij RevenueCat, die gelijk is aan de identificatie van de telefoon van de ouder. De betaling zelf verloopt via de App Store of Google Play; wij ontvangen geen kaart- of bankgegevens.</li>
+          <li data-i18n="privacy.data.6">Technische gegevens: crashrapporten, fout-, diagnose- en gebruiksgebeurtenissen (soort fout, app- en systeemversie, toestelmodel, interne identificaties van het betrokken toestel of de plek en, bij positiecontroles, technische waarden voor de locatiekwaliteit zoals GPS-nauwkeurigheid of de afstand tot het midden van een opgeslagen plek, maar nooit coördinaten of adressen) en technische logs van onze backend (identificaties van toestel, plek en abonnement, verzoekgegevens zoals het IP-adres).</li>
+          <li data-i18n="privacy.data.7">Toestelstatusrapport: verstuurd door beide apps zodat ouders kunnen controleren of TILT werkt: status van de locatie- en meldingstoestemming, aantal ingestelde, bewaakte en openstaande plekken, appversie, platform, toestelmodel en tijdstippen van de laatste activiteit.</li>
         </ul>
       </div>
     </article>
@@ -105,50 +106,53 @@
       <h2 data-i18n="privacy.why.t">Doeleinden en rechtsgronden</h2>
       <div class="legal-body">
         <ul>
-          <li data-i18n="privacy.why.1">De dienst leveren (koppelen, plekken, meldingen, geschiedenis, pushmeldingen, Premium-abonnement): uitvoering van de overeenkomst die door onze Voorwaarden tot stand komt. Op de telefoon van een kind stelt de ouder TILT in op grond van het ouderlijk gezag.</li>
-          <li data-i18n="privacy.why.2">De dienst betrouwbaar en veilig houden (crashrapporten, diagnose, misbruikpreventie, ondertekende verzoeken): ons gerechtvaardigd belang.</li>
-          <li data-i18n="privacy.why.3">Gebruiksanalyse in de apps: ons gerechtvaardigd belang om te begrijpen welke functies worden gebruikt en problemen op te lossen. Je kunt bezwaar maken (zie Jouw rechten).</li>
-          <li data-i18n="privacy.why.4">Bezoekersmeting op deze website met Google Analytics: jouw toestemming, die je op elk moment kunt intrekken.</li>
-          <li data-i18n="privacy.why.5">Wettelijke verplichtingen, bijvoorbeeld het beantwoorden van een rechtmatig verzoek of het bewaren van aankoopgegevens.</li>
+          <li data-i18n="privacy.why.1">De dienst leveren (koppelen, plekken, meldingen, geschiedenis, pushmeldingen, Premium-plan): uitvoering van de overeenkomst die door onze Voorwaarden tot stand komt. Op de telefoon van een kind stelt de ouder TILT in op grond van het ouderlijk gezag.</li>
+          <li data-i18n="privacy.why.2">De dienst betrouwbaar en veilig houden (crashrapporten, diagnose, logs, misbruikpreventie, ondertekende verzoeken): ons gerechtvaardigd belang.</li>
+          <li data-i18n="privacy.why.3">Gebruiksanalyse in de apps (PostHog en, op Android, Firebase Analytics): ons gerechtvaardigd belang om te begrijpen welke functies worden gebruikt en problemen op te lossen. Je kunt bezwaar maken (zie Jouw rechten).</li>
+          <li data-i18n="privacy.why.4">Publieksmeting op deze website met Google Analytics: jouw toestemming, die je op elk moment kunt intrekken. Intrekken heeft geen invloed op eerdere verwerking.</li>
+          <li data-i18n="privacy.why.5">Wettelijke verplichtingen, bijvoorbeeld het beantwoorden van een rechtmatig verzoek van autoriteiten of het bewaren van aankoopgegevens.</li>
         </ul>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.proc.t">Dienstverleners en waar zij gegevens verwerken</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.proc.intro">Wij verkopen geen persoonsgegevens en de apps bevatten geen advertenties. Om TILT te laten werken gebruiken we deze dienstverleners:</p>
+        <p data-i18n="privacy.proc.intro">Wij verkopen geen persoonsgegevens en de apps tonen geen advertenties. Om TILT te laten werken gebruiken we deze dienstverleners, die namens ons handelen volgens hun verwerkersvoorwaarden:</p>
         <ul>
-          <li data-i18n="privacy.proc.firebase">Google Firebase (Cloud Functions en Firestore): onze backend, die de hierboven genoemde gegevens opslaat. De Cloud Functions draaien in europe-west3 (Frankfurt, Duitsland) en de Firestore-database staat in de Europese multi-regio eur3.</li>
-          <li data-i18n="privacy.proc.crash">Firebase Crashlytics (Google), in beide apps: crashrapporten met toestelmodel, systeem- en appversie.</li>
-          <li data-i18n="privacy.proc.fa">Firebase Analytics (Google), in de Android-app: standaard gebruiks- en toestelgegevens die de SDK van Google verzamelt.</li>
-          <li data-i18n="privacy.proc.posthog">PostHog, in beide apps: gebruiksanalyse en diagnosegebeurtenissen, verstuurd naar het Europese eindpunt van PostHog (eu.i.posthog.com). Schermopname wordt niet gebruikt in de gepubliceerde apps.</li>
-          <li data-i18n="privacy.proc.onesignal">OneSignal, in beide apps: bezorgt pushmeldingen. Het ontvangt de push-abonnementsidentificatie en de meldingstekst, met de naam van het kind en de pleknaam.</li>
-          <li data-i18n="privacy.proc.revenuecat">RevenueCat, in beide apps: beheert Premium-aankopen en abonnementsstatus, met een app-gebruikersidentificatie en de aankoopgegevens van de store. Onze backend raadpleegt RevenueCat ook om de abonnementsstatus te bevestigen.</li>
+          <li data-i18n="privacy.proc.firebase">Google Firebase en Google Cloud (Cloud Functions, Firestore, Cloud Tasks; Firebase Authentication alleen voor ons beheerhulpmiddel): onze backend, die de hierboven genoemde gegevens opslaat. De Cloud Functions draaien in europe-west3 (Frankfurt, Duitsland) en de Firestore-database staat in de Europese multi-regio eur3.</li>
+          <li data-i18n="privacy.proc.crash">Firebase Crashlytics (Google), in beide apps, met Firebase Installations: crashrapporten met toestelmodel, systeemversie, appversie en een installatie-identificatie. Google noemt 90 dagen bewaartermijn voor crashgegevens.</li>
+          <li data-i18n="privacy.proc.fa">Firebase Analytics (Google), in de Android-app: standaard gebruiks- en toestelgegevens. In de huidige versies kan het ook de advertentie-ID van het toestel verzamelen. Wij gebruiken die niet voor reclame, en een komende versie van de app zet deze verzameling uit.</li>
+          <li data-i18n="privacy.proc.posthog">PostHog, in beide apps: gebruiksanalyse, levenscyclusgebeurtenissen van de app en diagnosegebeurtenissen, verstuurd naar het Europese eindpunt van PostHog (eu.i.posthog.com). Gebeurtenissen zijn gekoppeld aan een willekeurige installatie-identificatie en kunnen de interne identificatie van de telefoon of de plek bevatten; PostHog ontvangt het IP-adres, toestelmodel, systeemversie, taal en tijdzone. Op Android wordt de campagne (utm-waarden) van de installatie via Google Play vastgelegd. Schermopname wordt niet gebruikt in de gepubliceerde apps.</li>
+          <li data-i18n="privacy.proc.onesignal">OneSignal, in beide apps: bezorgt pushmeldingen. Het ontvangt de push-abonnementsidentificatie, de meldingstekst en de bijgevoegde gegevens (naam van het kind, pleknaam, interne identificaties, tijdstip), samenvattingen van vertraagde meldingen met plekken en tijdstippen en upgradeverzoeken met de naam van het kind. De SDK verzamelt ook toestelmodel, systeem, taal, tijdzone en IP-adres.</li>
+          <li data-i18n="privacy.proc.revenuecat">RevenueCat, in beide apps: beheert Premium-aankopen en planstatus, met de identificatie van de telefoon van de ouder als app-gebruikersidentificatie en de aankoopgegevens van de store. Onze backend raadpleegt RevenueCat ook om de planstatus te bevestigen.</li>
           <li data-i18n="privacy.proc.maps">Kaarten: op iPhone tonen Apple Kaarten (MapKit) de kaart en verwerken zoekopdrachten; op Android doen Google Maps en Google Places dat. De kaartaanbieder ontvangt de verzoeken die je doet bij het navigeren of zoeken, met technische gegevens zoals het IP-adres.</li>
+          <li data-i18n="privacy.proc.play">Google Play-services op Android: Play Install Referrer (welke campagne tot de installatie leidde), Play In-App Review en de Android-geocoder.</li>
           <li data-i18n="privacy.proc.stores">De Apple App Store en Google Play verwerken downloads en aankopen volgens hun eigen privacybeleid.</li>
           <li data-i18n="privacy.proc.github">GitHub Pages host deze website en kan technische gegevens zoals het IP-adres van bezoekers verwerken.</li>
           <li data-i18n="privacy.proc.ga">Google Analytics 4 op deze website, alleen nadat je accepteert (zie Website en cookies).</li>
         </ul>
-        <p data-i18n="privacy.proc.transfer">Sommige van deze dienstverleners zijn gevestigd buiten de Europese Unie. Wanneer gegevens buiten de Europese Economische Ruimte worden doorgegeven, berust dit op de waarborgen die de dienstverlener biedt, zoals standaardcontractbepalingen.</p>
-        <p data-i18n="privacy.proc.access">Bevoegde personen bij 9h41 hebben toegang tot de gegevens in onze backend, via de Firebase-console en een intern beheerhulpmiddel, voor ondersteuning, beheer en beveiliging.</p>
+        <p data-i18n="privacy.proc.transfer">Google, OneSignal, RevenueCat, PostHog, GitHub en Apple zijn gevestigd in de Verenigde Staten. Doorgifte van gegevens aan hen valt onder de standaardcontractbepalingen in hun verwerkersvoorwaarden en onder het EU-VS Data Privacy Framework wanneer de aanbieder daaraan deelneemt. De gegevens van onze backend en de analysegegevens van PostHog worden opgeslagen in de Europese Unie.</p>
+        <p data-i18n="privacy.proc.logs">Technische logs van onze backend worden door Google Cloud bewaard gedurende de periode die in de logconfiguratie is ingesteld.</p>
+        <p data-i18n="privacy.proc.access">Bevoegde personen bij 9h41 hebben toegang tot de gegevens in onze backend, via de Firebase-console en een intern beheerhulpmiddel, voor ondersteuning, beheer en beveiliging. Het hulpmiddel toont namen van kinderen, pleknamen en posities op een kaart en toestelmodellen.</p>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.ret.t">Bewaartermijn</h2>
       <div class="legal-body">
         <ul>
-          <li data-i18n="privacy.ret.1">Aankomst- en vertrekgebeurtenissen krijgen een vervaldatum 30 dagen na de gebeurtenis en worden daarna automatisch verwijderd. De geschiedenis in de app is beperkt tot de laatste 2 dagen met het gratis abonnement en de laatste 7 dagen met Premium.</li>
-          <li data-i18n="privacy.ret.2">Tokens voor het valideren van verzoeken worden 24 uur bewaard.</li>
-          <li data-i18n="privacy.ret.3">Plekken, namen van kinderen en koppelgegevens worden bewaard zolang het gezin TILT gebruikt. Een ouder kan in de app plekken verwijderen en de geschiedenis van een kind wissen, en je kunt ons vragen je gegevens te verwijderen (zie Jouw rechten).</li>
-          <li data-i18n="privacy.ret.4">Crashrapporten, diagnose- en gebruiksgebeurtenissen worden door de dienstverleners voor een beperkte periode bewaard; aankoopgegevens zolang de stores en de wet dat vereisen.</li>
+          <li data-i18n="privacy.ret.1">Aankomst- en vertrekgebeurtenissen worden 30 dagen na de gebeurtenis automatisch verwijderd. De app toont de laatste 2 dagen met het gratis plan en de laatste 7 dagen met Premium, maar de gebeurtenissen worden 30 dagen opgeslagen.</li>
+          <li data-i18n="privacy.ret.2">Tokens voor het valideren van verzoeken worden na 24 uur automatisch verwijderd. Koppelcodes zijn 10 minuten geldig.</li>
+          <li data-i18n="privacy.ret.3">Andere gegevens (gezin, toestellen, plekken, de laatste status van elk kind per plek, openstaande meldingspakketten) worden bewaard totdat het gezin ons vraagt ze te verwijderen. Het wissen van de geschiedenis van een kind in de app verwijdert de getoonde gebeurtenissen, niet deze andere gegevens. Laat je alles verwijderen, schrijf ons dan (zie Jouw rechten).</li>
+          <li data-i18n="privacy.ret.4">Dienstverleners bewaren diagnose-, gebruiks- en loggegevens volgens de bewaarinstellingen van onze accounts bij hen; aankoopgegevens zolang de stores en de wet dat vereisen.</li>
         </ul>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.rights.t">Jouw rechten</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.rights.p1">Op grond van de AVG kun je inzage in je gegevens, rectificatie, wissing, beperking of overdraagbaarheid vragen, bezwaar maken tegen verwerking op basis van gerechtvaardigd belang en een gegeven toestemming intrekken. Je kunt ook een klacht indienen bij de gegevensbeschermingsautoriteit van je land.</p>
-        <p data-i18n="privacy.rights.p2">Om een recht uit te oefenen schrijf je naar contact@9h41.org. We kunnen om informatie vragen waaruit blijkt op welk toestel of gezin je verzoek betrekking heeft, en we antwoorden binnen een maand. In de app kun je ook plekken bewerken of verwijderen, de geschiedenis wissen, locatie- en meldingstoestemming intrekken in de telefooninstellingen of de app verwijderen.</p>
+        <p data-i18n="privacy.rights.p1">Op grond van de AVG kun je inzage in je gegevens, rectificatie, wissing, beperking of overdraagbaarheid vragen, bezwaar maken tegen verwerking op basis van gerechtvaardigd belang en een gegeven toestemming intrekken (dit heeft geen invloed op eerdere verwerking). Je kunt een klacht indienen bij de CNIL (Frankrijk) of bij de gegevensbeschermingsautoriteit van je eigen land.</p>
+        <p data-i18n="privacy.rights.p2">Om een recht uit te oefenen schrijf je naar contact@9h41.org. We kunnen om informatie vragen waaruit blijkt op welk toestel of gezin je verzoek betrekking heeft, en we antwoorden binnen een maand. In de app kun je ook plekken bewerken of verwijderen, locatie- en meldingstoestemming intrekken in de telefooninstellingen of de app verwijderen.</p>
+        <p data-i18n="privacy.rights.p3">Het verstrekken van gegevens is niet wettelijk verplicht. Zonder locatietoestemming op de telefoon van een kind kan TILT aankomsten en vertrekken niet detecteren; zonder meldingstoestemming ontvangen ouders geen meldingen. Er worden geen besluiten met rechtsgevolgen genomen langs geautomatiseerde weg.</p>
       </div>
     </article>
     <article class="card legal-section">
@@ -156,13 +160,14 @@
       <div class="legal-body">
         <p data-i18n="privacy.kids.p1">TILT is bedoeld voor gezinnen. Een ouder of wettelijk voogd installeert en beheert TILT, stelt het op de telefoon van het kind in op grond van het ouderlijk gezag en is verantwoordelijk voor het informeren van het kind en voor de toestemmingen die in het land van verblijf vereist zijn. Kinderen maken geen account aan en er wordt niet om een e-mailadres gevraagd.</p>
         <p data-i18n="privacy.kids.p2">De gegevens van een kind worden alleen gebruikt om de in dit beleid beschreven dienst te laten werken; ze worden niet voor reclame gebruikt en niet verkocht. Een ouder kan op elk moment alle verwerking op de telefoon van het kind stoppen door de locatietoestemming in te trekken of de app te verwijderen.</p>
+        <p data-i18n="privacy.kids.p3">In sommige landen, zoals Frankrijk (15 jaar), oefent een tiener boven de leeftijd voor digitale toestemming zijn of haar rechten zelf uit en mag die ons rechtstreeks schrijven. Ouders wordt gevraagd hun tiener over TILT te informeren.</p>
       </div>
     </article>
     <article class="card legal-section">
       <h2 data-i18n="privacy.web.t">Website en cookies</h2>
       <div class="legal-body">
-        <p data-i18n="privacy.web.p1">Met jouw toestemming gebruiken we Google Analytics 4 om bezoeken en bekeken pagina's op deze website te begrijpen. Google Analytics wordt niet geladen en er wordt geen analysecookie (_ga) opgeslagen totdat je Accepteren kiest. Je kunt je toestemming op elk moment weigeren of intrekken via Cookie-instellingen in de footer: de analysecookies worden dan verwijderd en Google Analytics wordt niet meer gebruikt. Je keuze wordt in je browser bewaard (lokale opslag).</p>
-        <p data-i18n="privacy.web.p2">Kom je via een campagnelink (utm-parameters), dan worden die waarden alleen voor de sessie in je browser bewaard en toegevoegd aan de links naar de App Store en Google Play, zodat we weten welke link tot een installatie leidde. Deze website gebruikt geen andere cookies en geen lettertypen van derden.</p>
+        <p data-i18n="privacy.web.p1">Met jouw toestemming gebruiken we Google Analytics 4 om bezoeken en bekeken pagina's op deze website te begrijpen; het ziet dan ook het adres van de pagina, inclusief eventuele utm-parameters. Google Analytics wordt niet geladen en er wordt geen analysecookie (_ga) opgeslagen totdat je Accepteren kiest. Je kunt je toestemming op elk moment weigeren of intrekken via Cookie-instellingen onderaan de pagina: de analysecookies worden dan verwijderd en Google Analytics wordt niet meer gebruikt. Je keuze wordt in je browser bewaard (lokale opslag).</p>
+        <p data-i18n="privacy.web.p2">Kom je via een campagnelink (utm-parameters), dan blijven die waarden in het adres van de pagina's die je op deze website bezoekt staan en worden ze toegevoegd aan de links naar de App Store en Google Play, zodat we weten welke link tot een installatie leidde. Hiervoor wordt niets in je browser opgeslagen. Installeer je de Android-app via Google Play, dan legt de app de campagnewaarden vast in zijn analyse. Deze website gebruikt geen andere cookies en geen lettertypen van derden.</p>
       </div>
     </article>
     <article class="card legal-section">

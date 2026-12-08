@@ -97,20 +97,8 @@
           <p class="hero-emphasis" data-i18n="home.heroEmphasis">Rien de plus. Rien de moins.</p>
         </div>
         <div class="hero-device-column">
-          <div class="hero-device">
-            <div class="hero-phone hero-phone--android" aria-hidden="true">
-              <div class="device-frame">
-                <img class="device-screen" data-hero-screenshot="android-framed" src="../assets/hero/android-framed/fr.webp" alt="" width="600" height="1260" decoding="async" fetchpriority="high">
-              </div>
-            </div>
-            <div class="hero-phone hero-phone--ios" aria-hidden="true">
-              <div class="device-frame">
-                <img class="device-screen" data-hero-screenshot="ios-framed" src="../assets/hero/ios-framed/fr.webp" alt="" width="600" height="1227" decoding="async" fetchpriority="high">
-              </div>
-            </div>
-          </div>
           <div class="store-badges hero-badges">
-            <a class="cta cta-badge" href="https://apps.apple.com/app/id6759187461" target="_blank" rel="noopener noreferrer">
+            <a class="cta cta-badge" href="https://apps.apple.com/app/id6759187461" data-store="appstore" target="_blank" rel="noopener noreferrer">
               <img
                 id="appstore-badge"
                 data-appstore-badge
@@ -122,6 +110,7 @@
             <a
               class="playstore-badge"
               href="https://play.google.com/store/apps/details?id=org.nineh41.android.wmka"
+              data-store="play"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Disponible sur Google Play"
@@ -134,6 +123,18 @@
               </span>
             </a>
           </div>
+          <div class="hero-device">
+            <div class="hero-phone hero-phone--android" aria-hidden="true">
+              <div class="device-frame">
+                <img class="device-screen" data-hero-screenshot="android-framed" src="../assets/hero/android-framed/fr.webp" alt="" width="600" height="1260" decoding="async" fetchpriority="high">
+              </div>
+            </div>
+            <div class="hero-phone hero-phone--ios" aria-hidden="true">
+              <div class="device-frame">
+                <img class="device-screen" data-hero-screenshot="ios-framed" src="../assets/hero/ios-framed/fr.webp" alt="" width="600" height="1227" decoding="async" fetchpriority="high">
+              </div>
+            </div>
+          </div>
         </div>
         </section>
 
@@ -144,14 +145,13 @@
             <tr>
               <th data-i18n="home.compareBenefits">Bénéfices</th>
               <th>TILT</th>
-              <th data-i18n="home.compareOther">Autres</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td data-i18n="home.compareCrossPlatform">Fonctionne sur iPhone et Android</td><td class="yes">✓</td><td class="no">×</td></tr>
-            <tr><td data-i18n="home.compareNoTracking">Pas de tracking permanent</td><td class="yes">✓</td><td class="no">×</td></tr>
-            <tr><td data-i18n="home.comparePlaces">Basé sur des lieux enregistrés</td><td class="yes">✓</td><td class="no">×</td></tr>
-            <tr><td data-i18n="home.compareAutonomy">Pensé pour l'autonomie des ados</td><td class="yes">✓</td><td class="no">×</td></tr>
+            <tr><td data-i18n="home.compareCrossPlatform">Fonctionne sur iPhone et Android</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="home.compareNoTracking">Pas de tracking permanent</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="home.comparePlaces">Basé sur des lieux enregistrés</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="home.compareAutonomy">Pensé pour l'autonomie des ados</td><td class="yes">✓</td></tr>
           </tbody>
         </table>
         </section>

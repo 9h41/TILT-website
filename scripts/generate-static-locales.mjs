@@ -66,7 +66,7 @@ const localeMap = {
 function loadI18n() {
   const context = { window: {} };
   vm.createContext(context);
-  vm.runInContext(fs.readFileSync(path.join(root, "i18n.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(root, "scripts", "i18n.js"), "utf8"), context);
   return context.window.TILT_I18N;
 }
 

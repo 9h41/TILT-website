@@ -156,7 +156,7 @@
 
   function writeConsent(value) {
     try {
-      if (value === null) writeConsent(null);
+      if (value === null) window.localStorage.removeItem("tilt.analyticsConsent");
       else window.localStorage.setItem("tilt.analyticsConsent", value);
     } catch (error) {
       // Storage blocked: the choice applies to this page view only.
@@ -203,7 +203,8 @@
 
   applyDevicePlatform();
   applyStoreCampaign();
-  carryCampaignOnInternalLinks(currentCampaign().fromUrl);
   bindConsentSettings();
   buildConsentBanner();
+  // After the banner exists, so its privacy link carries the campaign values too.
+  carryCampaignOnInternalLinks(currentCampaign().fromUrl);
 })();

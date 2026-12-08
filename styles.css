@@ -607,6 +607,10 @@ a {
   min-width: 0;
 }
 
+.legal-intro p:not(.meta) {
+  padding-right: clamp(0rem, 12vw, 9rem);
+}
+
 .legal-intro .meta {
   position: relative;
   z-index: 1;

@@ -149,6 +149,12 @@ function rewriteSeo(html, locale, page) {
   html = setMetaProperty(html, "og:description", description);
   html = setMetaProperty(html, "og:url", url);
   html = setMetaProperty(html, "og:locale", localeMap[locale]);
+  const imageUrl = `${origin}/assets/og-image-${locale}.png`;
+  const imageAlt = `${t(locale, "home.heroLeadPrimary")} ${t(locale, "home.heroLeadSecondary")}`;
+  html = setMetaProperty(html, "og:image", imageUrl);
+  html = setMetaProperty(html, "og:image:alt", imageAlt);
+  html = setMetaName(html, "twitter:image", imageUrl);
+  html = setMetaName(html, "twitter:image:alt", imageAlt);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${url}$2`);
   html = html.replace(
     /<link rel="alternate" hreflang="([^"]+)" href="[^"]*">/g,
@@ -251,7 +257,6 @@ function removeExternalFonts(html) {
 
 function rewriteIconAssets(html) {
   return html
-    .replaceAll('content="https://tilt.9h41.org/assets/icon.png"', 'content="https://tilt.9h41.org/assets/og-image.png"')
     .replaceAll('<link rel="icon" href="assets/apple-touch-icon.png" type="image/png">', '<link rel="icon" href="assets/favicon.png" type="image/png">')
     .replaceAll('<link rel="icon" href="assets/icon.png" type="image/png">', '<link rel="icon" href="assets/favicon.png" type="image/png">')
     .replaceAll('<link rel="icon" href="assets/icon.svg" type="image/svg+xml">', '<link rel="icon" href="assets/favicon.png" type="image/png">')

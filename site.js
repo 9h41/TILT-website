@@ -1,6 +1,88 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
 
+  // OWNER STEP: App Store Connect provider id (the numeric "pt" campaign parameter).
+  // While empty, App Store links carry ct and mt but no pt, and campaign taps
+  // are not attributed in App Analytics. Digits only, for example "123456789".
+  const APP_STORE_PROVIDER_ID = "";
+
+  const GA_MEASUREMENT_ID = "G-ZT14P7S77B";
+  const CAMPAIGN_STORAGE_KEY = "tilt.campaign";
+  const CAMPAIGN_FIELDS = ["source", "medium", "campaign", "content"];
+  const CAMPAIGN_DEFAULTS = { source: "website", medium: "referral" };
+
+  // Lowercase letters, digits, "_" and "-" only, at most 64 characters.
+  function sanitizeCampaignValue(value) {
+    if (typeof value !== "string") return "";
+    return value.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9_-]/g, "").slice(0, 64);
+  }
+
+  function readStoredCampaign() {
+    try {
+      const stored = JSON.parse(window.sessionStorage.getItem(CAMPAIGN_STORAGE_KEY) || "{}");
+      return stored && typeof stored === "object" ? stored : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  // utm_* values in the URL win and are kept for the rest of the session (language switch,
+  // Premium page...). Without any, the session's earlier values apply, then the defaults.
+  function currentCampaign() {
+    const fromUrl = {};
+    CAMPAIGN_FIELDS.forEach((field) => {
+      const value = sanitizeCampaignValue(params.get("utm_" + field) || "");
+      if (value) fromUrl[field] = value;
+    });
+
+    let campaign = fromUrl;
+    if (Object.keys(fromUrl).length > 0) {
+      try {
+        window.sessionStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(fromUrl));
+      } catch (error) {
+        // Storage can be unavailable (private mode); the values still apply to this page.
+      }
+    } else {
+      campaign = readStoredCampaign();
+    }
+
+    const result = {};
+    CAMPAIGN_FIELDS.forEach((field) => {
+      const value = sanitizeCampaignValue(campaign[field] || "") || CAMPAIGN_DEFAULTS[field] || "";
+      if (value) result[field] = value;
+    });
+    return result;
+  }
+
+  function applyStoreCampaign() {
+    const links = document.querySelectorAll("a[data-store]");
+    if (links.length === 0) return;
+    const campaign = currentCampaign();
+
+    links.forEach((link) => {
+      if (!link.dataset.baseHref) link.dataset.baseHref = link.getAttribute("href");
+      const url = new URL(link.dataset.baseHref, window.location.href);
+
+      if (link.dataset.store === "play") {
+        // Install Referrer: a single URL-encoded utm query string.
+        const referrer = CAMPAIGN_FIELDS
+          .filter((field) => campaign[field])
+          .map((field) => "utm_" + field + "=" + campaign[field])
+          .join("&");
+        url.searchParams.set("referrer", referrer);
+      } else if (link.dataset.store === "appstore") {
+        // Campaign token: 40 characters at most, built from source and campaign.
+        const token = [campaign.source, campaign.campaign].filter(Boolean).join("_").slice(0, 40);
+        if (token) url.searchParams.set("ct", token);
+        url.searchParams.set("mt", "8");
+        if (/^[0-9]+$/.test(APP_STORE_PROVIDER_ID)) url.searchParams.set("pt", APP_STORE_PROVIDER_ID);
+      } else {
+        return;
+      }
+      link.setAttribute("href", url.toString());
+    });
+  }
+
   function applyDevicePlatform() {
     const hero = document.querySelector(".hero-device");
     if (!hero) return;
@@ -23,14 +105,46 @@
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=G-ZT14P7S77B";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
     script.dataset.tiltAnalytics = "true";
     document.head.appendChild(script);
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", "G-ZT14P7S77B");
+    window.gtag("config", GA_MEASUREMENT_ID);
+  }
+
+  // Delete every _ga* cookie. Google Analytics writes them on the registrable domain
+  // (for example .9h41.org) with path "/", so each parent domain is tried as well as the host.
+  function deleteAnalyticsCookies() {
+    const names = document.cookie
+      .split(";")
+      .map((entry) => entry.split("=")[0].trim())
+      .filter((name) => name.startsWith("_ga"));
+    if (names.length === 0) return;
+
+    const labels = window.location.hostname.split(".");
+    const domains = [""];
+    for (let i = 0; i < labels.length - 1; i += 1) {
+      const domain = labels.slice(i).join(".");
+      domains.push("domain=" + domain, "domain=." + domain);
+    }
+    const expired = "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/";
+    names.forEach((name) => {
+      domains.forEach((domain) => {
+        document.cookie = name + expired + (domain ? "; " + domain : "");
+      });
+    });
+  }
+
+  // Withdrawal: Google's documented opt-out flag, denied consent, and the cookies removed.
+  function stopAnalytics() {
+    window["ga-disable-" + GA_MEASUREMENT_ID] = true;
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    }
+    deleteAnalyticsCookies();
   }
 
   function buildConsentBanner() {
@@ -39,6 +153,8 @@
       loadAnalytics();
       return;
     }
+    // No consent: make sure no analytics cookie from an earlier session is left behind.
+    deleteAnalyticsCookies();
     if (consent === "declined") return;
 
     const template = document.getElementById("consent-template");
@@ -62,6 +178,7 @@
     document.querySelectorAll("[data-consent-settings]").forEach((link) => {
       link.addEventListener("click", (event) => {
         event.preventDefault();
+        stopAnalytics();
         window.localStorage.removeItem("tilt.analyticsConsent");
         window.location.reload();
       });
@@ -69,6 +186,7 @@
   }
 
   applyDevicePlatform();
+  applyStoreCampaign();
   bindConsentSettings();
   buildConsentBanner();
 })();

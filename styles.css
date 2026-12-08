@@ -829,15 +829,6 @@ a {
   text-align: center;
 }
 
-.normal-price {
-  min-height: 1.25rem;
-  margin: 0.35rem 0 0;
-  color: #778c96;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-align: center;
-}
-
 .plan-action {
   display: inline-flex;
   justify-content: center;

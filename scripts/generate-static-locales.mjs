@@ -4,12 +4,15 @@ import vm from "node:vm";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
 const origin = "https://tilt.9h41.org";
+// Bump a page's lastmod when its content changes.
+const LASTMOD = "2026-12-08";
 const pages = [
   {
     file: "index.html",
     titleKey: "meta.siteTitle",
     descriptionKey: "meta.siteDescription",
     keywordsKey: "meta.siteKeywords",
+    lastmod: LASTMOD,
     changefreq: "weekly",
     priority: "1.0"
   },
@@ -18,6 +21,7 @@ const pages = [
     titleKey: "premium.metaTitle",
     descriptionKey: "premium.metaDescription",
     keywordsKey: "premium.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -26,6 +30,7 @@ const pages = [
     titleKey: "manifest.title",
     descriptionKey: "manifest.metaDescription",
     keywordsKey: "manifest.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -34,6 +39,7 @@ const pages = [
     titleKey: "privacy.metaTitle",
     descriptionKey: "privacy.metaDescription",
     keywordsKey: "privacy.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "yearly",
     priority: "0.5"
   },
@@ -42,6 +48,7 @@ const pages = [
     titleKey: "terms.metaTitle",
     descriptionKey: "terms.metaDescription",
     keywordsKey: "terms.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "yearly",
     priority: "0.5"
   }
@@ -186,7 +193,7 @@ function rewriteLanguageSwitcher(html, locale, page) {
   ].join("\n");
 
   return html.replace(
-    /<select\b[^>]*\bid="lang-switcher"[^>]*>[\s\S]*?<\/select>|<details\b[^>]*\bclass="lang-menu"[^>]*>[\s\S]*?<\/details>/,
+    /[ \t]*(?:<select\b[^>]*\bid="lang-switcher"[^>]*>[\s\S]*?<\/select>|<details\b[^>]*\bclass="lang-menu"[^>]*>[\s\S]*?<\/details>)/,
     menu
   );
 }
@@ -336,7 +343,7 @@ function sitemapEntry(locale, page) {
     "  <url>",
     `    <loc>${absoluteUrl(locale, page.file)}</loc>`,
     ...alternates,
-    "    <lastmod>2026-08-01</lastmod>",
+    `    <lastmod>${page.lastmod}</lastmod>`,
     `    <changefreq>${page.changefreq}</changefreq>`,
     `    <priority>${page.priority}</priority>`,
     "  </url>"

@@ -21,9 +21,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifesto",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Instant enter/leave alerts for the places that matter most: school, home, and activities. Available on iPhone and Android.",
-      "home.heroLead": "Know they arrived. And that's all.",
+      "home.heroLead": "Know they arrived. Without tracking them.",
       "home.heroLeadPrimary": "Know they arrived.",
-      "home.heroLeadSecondary": "And that's all.",
+      "home.heroLeadSecondary": "Without tracking them.",
       "home.heroEmphasis": "Nothing more. Nothing less.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Arrived at 9:35",
@@ -231,7 +231,7 @@ window.TILT_I18N = {
       "manifest.p9": "We believe successful technology knows how to fade into the background. It steps in at the right time, provides useful information, then leaves room for life.",
       "manifest.p10": "TILT supports families through this new stage, where independence grows, trust is built, and every arrival becomes a small shared certainty.",
       "manifest.p11": "Our ambition is simple: to offer parents peace of mind, give teenagers more freedom, and remind us that the best technology is often the kind that does just enough.",
-      "manifest.closing": "Know they arrived. And that's all."
+      "manifest.closing": "Know they arrived. Without tracking them."
     },
     de: {
       "meta.siteTitle": "TILT | Dein Teen ist da",
@@ -244,9 +244,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifest",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Sofortige Ein- und Ausgangswarnungen für wichtige Orte wie Schule, Zuhause und Aktivitäten. Verfügbar für iPhone und Android.",
-      "home.heroLead": "Wissen, dass sie angekommen sind. Und das ist alles.",
+      "home.heroLead": "Wissen, dass sie angekommen sind. Ohne sie zu verfolgen.",
       "home.heroLeadPrimary": "Wissen, dass sie angekommen sind.",
-      "home.heroLeadSecondary": "Und das ist alles.",
+      "home.heroLeadSecondary": "Ohne sie zu verfolgen.",
       "home.heroEmphasis": "Nicht mehr. Nicht weniger.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Angekommen um 9:35",
@@ -454,7 +454,7 @@ window.TILT_I18N = {
       "manifest.p9": "Wir glauben, dass gelungene Technologie weiß, wie sie in den Hintergrund tritt. Sie greift im richtigen Moment ein, liefert eine nützliche Information und lässt dann dem Leben seinen Platz.",
       "manifest.p10": "TILT begleitet Familien in dieser neuen Phase, in der Selbstständigkeit wächst, Vertrauen entsteht und jede Ankunft zu einer kleinen gemeinsamen Gewissheit wird.",
       "manifest.p11": "Unser Ziel ist einfach: Eltern Gelassenheit zu schenken, Jugendlichen mehr Freiheit zu geben und daran zu erinnern, dass die beste Technologie oft die ist, die genau genug tut.",
-      "manifest.closing": "Wissen, dass sie angekommen sind. Und das ist alles."
+      "manifest.closing": "Wissen, dass sie angekommen sind. Ohne sie zu verfolgen."
     },
     es: {
       "meta.siteTitle": "TILT | Llegada adolescente",
@@ -467,9 +467,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifiesto",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Alertas instantáneas de entrada y salida en lugares clave como colegio, casa y actividades. Disponible para iPhone y Android.",
-      "home.heroLead": "Saber que han llegado. Y eso es todo.",
+      "home.heroLead": "Saber que han llegado. Sin rastrearlos.",
       "home.heroLeadPrimary": "Saber que han llegado.",
-      "home.heroLeadSecondary": "Y eso es todo.",
+      "home.heroLeadSecondary": "Sin rastrearlos.",
       "home.heroEmphasis": "Nada más. Nada menos.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Llegó a las 9:35",
@@ -677,7 +677,7 @@ window.TILT_I18N = {
       "manifest.p9": "Creemos que la tecnología lograda sabe hacerse discreta. Interviene en el momento adecuado, aporta información útil y después deja espacio para la vida.",
       "manifest.p10": "TILT acompaña a las familias en esta nueva etapa, donde crece la autonomía, se construye la confianza y cada llegada se convierte en una pequeña certeza compartida.",
       "manifest.p11": "Nuestra ambición es sencilla: ofrecer tranquilidad a los padres, dar más libertad a los adolescentes y recordar que la mejor tecnología suele ser la que hace lo justo.",
-      "manifest.closing": "Saber que han llegado. Y nada más."
+      "manifest.closing": "Saber que han llegado. Sin rastrearlos."
     },
     fr: {
       "meta.siteTitle": "TILT | Arrivée de votre ado",
@@ -690,9 +690,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifeste",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Alertes d'entrée/sortie instantanées pour les lieux importants: école, maison et activités. Disponible sur iPhone et Android.",
-      "home.heroLead": "Savoir qu'ils sont arrivés. Et c'est tout.",
+      "home.heroLead": "Savoir qu'ils sont arrivés. Sans les suivre.",
       "home.heroLeadPrimary": "Savoir qu'ils sont arrivés.",
-      "home.heroLeadSecondary": "Et c'est tout.",
+      "home.heroLeadSecondary": "Sans les suivre.",
       "home.heroEmphasis": "Rien de plus. Rien de moins.",
       "home.arrivalName": "Ulysse",
       "home.arrivalStatus": "Arrivé à 9:35",
@@ -900,7 +900,7 @@ window.TILT_I18N = {
       "manifest.p9": "Nous pensons qu’une technologie réussie sait se faire oublier. Elle intervient au bon moment, apporte une information utile, puis laisse la place à la vie.",
       "manifest.p10": "Tilt accompagne les familles dans cette nouvelle étape où l’autonomie grandit, où la confiance se construit et où chaque arrivée devient une petite certitude partagée.",
       "manifest.p11": "Notre ambition est simple : offrir aux parents de la sérénité, offrir aux adolescents davantage de liberté et rappeler que la meilleure technologie est souvent celle qui en fait juste assez.",
-      "manifest.closing": "Savoir qu’ils sont arrivés. Et c’est tout."
+      "manifest.closing": "Savoir qu’ils sont arrivés. Sans les suivre."
     },
     it: {
       "meta.siteTitle": "TILT | Arrivo adolescente",
@@ -913,9 +913,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifesto",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Avvisi istantanei di entrata/uscita per i luoghi importanti: scuola, casa e attività. Disponibile per iPhone e Android.",
-      "home.heroLead": "Sapere che sono arrivati. E questo è tutto.",
+      "home.heroLead": "Sapere che sono arrivati. Senza tracciarli.",
       "home.heroLeadPrimary": "Sapere che sono arrivati.",
-      "home.heroLeadSecondary": "E questo è tutto.",
+      "home.heroLeadSecondary": "Senza tracciarli.",
       "home.heroEmphasis": "Niente di più. Niente di meno.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Arrivato alle 9:35",
@@ -1123,7 +1123,7 @@ window.TILT_I18N = {
       "manifest.p9": "Pensiamo che una tecnologia riuscita sappia farsi dimenticare. Interviene al momento giusto, offre un'informazione utile e poi lascia spazio alla vita.",
       "manifest.p10": "TILT accompagna le famiglie in questa nuova fase, in cui cresce l'autonomia, si costruisce la fiducia e ogni arrivo diventa una piccola certezza condivisa.",
       "manifest.p11": "La nostra ambizione è semplice: offrire serenità ai genitori, più libertà agli adolescenti e ricordare che la migliore tecnologia è spesso quella che fa il giusto necessario.",
-      "manifest.closing": "Sapere che sono arrivati. E basta."
+      "manifest.closing": "Sapere che sono arrivati. Senza tracciarli."
     },
     nl: {
       "meta.siteTitle": "TILT | Je tiener is er",
@@ -1136,9 +1136,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifest",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Directe in/uit-meldingen voor belangrijke plekken zoals school, thuis en activiteiten. Beschikbaar voor iPhone en Android.",
-      "home.heroLead": "Weten dat ze zijn aangekomen. En dat is alles.",
+      "home.heroLead": "Weten dat ze zijn aangekomen. Zonder ze te volgen.",
       "home.heroLeadPrimary": "Weten dat ze zijn aangekomen.",
-      "home.heroLeadSecondary": "En dat is alles.",
+      "home.heroLeadSecondary": "Zonder ze te volgen.",
       "home.heroEmphasis": "Niets meer. Niets minder.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Aangekomen om 9:35",
@@ -1346,7 +1346,7 @@ window.TILT_I18N = {
       "manifest.p9": "Wij denken dat geslaagde technologie weet hoe ze naar de achtergrond moet verdwijnen. Ze komt op het juiste moment in beeld, biedt nuttige informatie en laat daarna ruimte voor het leven.",
       "manifest.p10": "TILT begeleidt gezinnen in deze nieuwe fase, waarin zelfstandigheid groeit, vertrouwen wordt opgebouwd en elke aankomst een kleine gedeelde zekerheid wordt.",
       "manifest.p11": "Onze ambitie is eenvoudig: ouders gemoedsrust bieden, tieners meer vrijheid geven en eraan herinneren dat de beste technologie vaak die is die precies genoeg doet.",
-      "manifest.closing": "Weten dat ze zijn aangekomen. En dat is alles."
+      "manifest.closing": "Weten dat ze zijn aangekomen. Zonder ze te volgen."
     },
     pt: {
       "meta.siteTitle": "TILT | Chegada do adolescente",
@@ -1359,9 +1359,9 @@ window.TILT_I18N = {
       "nav.manifest": "Manifesto",
       "home.heroTitle": "TILT",
       "home.heroSubtitle": "Alertas instantâneos de entrada/saída para locais importantes como escola, casa e atividades. Disponível para iPhone e Android.",
-      "home.heroLead": "Saber que chegaram. E é tudo.",
+      "home.heroLead": "Saber que chegaram. Sem os seguir.",
       "home.heroLeadPrimary": "Saber que chegaram.",
-      "home.heroLeadSecondary": "E é tudo.",
+      "home.heroLeadSecondary": "Sem os seguir.",
       "home.heroEmphasis": "Nada mais. Nada menos.",
       "home.arrivalName": "Ulysses",
       "home.arrivalStatus": "Chegou às 9:35",
@@ -1569,7 +1569,7 @@ window.TILT_I18N = {
       "manifest.p9": "Pensamos que uma tecnologia bem-sucedida sabe passar despercebida. Intervém no momento certo, traz uma informação útil e depois deixa espaço para a vida.",
       "manifest.p10": "A TILT acompanha as famílias nesta nova etapa, em que a autonomia cresce, a confiança se constrói e cada chegada se torna uma pequena certeza partilhada.",
       "manifest.p11": "A nossa ambição é simples: oferecer serenidade aos pais, dar mais liberdade aos adolescentes e recordar que a melhor tecnologia é muitas vezes aquela que faz apenas o suficiente.",
-      "manifest.closing": "Saber que chegaram. E é tudo."
+      "manifest.closing": "Saber que chegaram. Sem os seguir."
     }
   }
 };

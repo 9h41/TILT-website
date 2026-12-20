@@ -1,0 +1,3 @@
+# GitHub Pages: keep the generator and its string table out of the published site.
+exclude:
+  - scripts

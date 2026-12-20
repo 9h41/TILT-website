@@ -4,12 +4,15 @@ import vm from "node:vm";
 
 const root = path.resolve(new URL("..", import.meta.url).pathname);
 const origin = "https://tilt.9h41.org";
+// Bump a page's lastmod when its content changes.
+const LASTMOD = "2026-12-08";
 const pages = [
   {
     file: "index.html",
     titleKey: "meta.siteTitle",
     descriptionKey: "meta.siteDescription",
     keywordsKey: "meta.siteKeywords",
+    lastmod: LASTMOD,
     changefreq: "weekly",
     priority: "1.0"
   },
@@ -18,6 +21,7 @@ const pages = [
     titleKey: "premium.metaTitle",
     descriptionKey: "premium.metaDescription",
     keywordsKey: "premium.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "monthly",
     priority: "0.8"
   },
@@ -26,6 +30,7 @@ const pages = [
     titleKey: "manifest.title",
     descriptionKey: "manifest.metaDescription",
     keywordsKey: "manifest.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "monthly",
     priority: "0.7"
   },
@@ -34,6 +39,7 @@ const pages = [
     titleKey: "privacy.metaTitle",
     descriptionKey: "privacy.metaDescription",
     keywordsKey: "privacy.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "yearly",
     priority: "0.5"
   },
@@ -42,6 +48,7 @@ const pages = [
     titleKey: "terms.metaTitle",
     descriptionKey: "terms.metaDescription",
     keywordsKey: "terms.metaKeywords",
+    lastmod: LASTMOD,
     changefreq: "yearly",
     priority: "0.5"
   }
@@ -59,14 +66,21 @@ const localeMap = {
 function loadI18n() {
   const context = { window: {} };
   vm.createContext(context);
-  vm.runInContext(fs.readFileSync(path.join(root, "i18n.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(root, "scripts", "i18n.js"), "utf8"), context);
   return context.window.TILT_I18N;
 }
 
 const i18n = loadI18n();
 
+const missingKeys = new Set();
+
 function t(locale, key) {
-  return i18n.strings[locale]?.[key] ?? i18n.strings.en[key] ?? key;
+  const value = i18n.strings[locale]?.[key];
+  if (value === undefined) {
+    missingKeys.add(`${locale}:${key}`);
+    return i18n.strings.en[key] ?? key;
+  }
+  return value;
 }
 
 function htmlEscape(value) {
@@ -142,6 +156,12 @@ function rewriteSeo(html, locale, page) {
   html = setMetaProperty(html, "og:description", description);
   html = setMetaProperty(html, "og:url", url);
   html = setMetaProperty(html, "og:locale", localeMap[locale]);
+  const imageUrl = `${origin}/assets/og-image-${locale}.png`;
+  const imageAlt = `${t(locale, "home.heroLeadPrimary")} ${t(locale, "home.heroLeadSecondary")}`;
+  html = setMetaProperty(html, "og:image", imageUrl);
+  html = setMetaProperty(html, "og:image:alt", imageAlt);
+  html = setMetaName(html, "twitter:image", imageUrl);
+  html = setMetaName(html, "twitter:image:alt", imageAlt);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${url}$2`);
   html = html.replace(
     /<link rel="alternate" hreflang="([^"]+)" href="[^"]*">/g,
@@ -186,7 +206,7 @@ function rewriteLanguageSwitcher(html, locale, page) {
   ].join("\n");
 
   return html.replace(
-    /<select\b[^>]*\bid="lang-switcher"[^>]*>[\s\S]*?<\/select>|<details\b[^>]*\bclass="lang-menu"[^>]*>[\s\S]*?<\/details>/,
+    /[ \t]*(?:<select\b[^>]*\bid="lang-switcher"[^>]*>[\s\S]*?<\/select>|<details\b[^>]*\bclass="lang-menu"[^>]*>[\s\S]*?<\/details>)/,
     menu
   );
 }
@@ -244,7 +264,6 @@ function removeExternalFonts(html) {
 
 function rewriteIconAssets(html) {
   return html
-    .replaceAll('content="https://tilt.9h41.org/assets/icon.png"', 'content="https://tilt.9h41.org/assets/og-image.png"')
     .replaceAll('<link rel="icon" href="assets/apple-touch-icon.png" type="image/png">', '<link rel="icon" href="assets/favicon.png" type="image/png">')
     .replaceAll('<link rel="icon" href="assets/icon.png" type="image/png">', '<link rel="icon" href="assets/favicon.png" type="image/png">')
     .replaceAll('<link rel="icon" href="assets/icon.svg" type="image/svg+xml">', '<link rel="icon" href="assets/favicon.png" type="image/png">')
@@ -336,7 +355,7 @@ function sitemapEntry(locale, page) {
     "  <url>",
     `    <loc>${absoluteUrl(locale, page.file)}</loc>`,
     ...alternates,
-    "    <lastmod>2026-08-01</lastmod>",
+    `    <lastmod>${page.lastmod}</lastmod>`,
     `    <changefreq>${page.changefreq}</changefreq>`,
     `    <priority>${page.priority}</priority>`,
     "  </url>"
@@ -360,4 +379,8 @@ function writeSitemap() {
 
 writeLocalizedPages();
 writeSitemap();
+if (missingKeys.size > 0) {
+  console.error(`Missing translations (English used instead):\n${[...missingKeys].join("\n")}`);
+  process.exitCode = 1;
+}
 console.log(`Generated ${i18n.supported.length * pages.length} localized HTML pages and sitemap.xml.`);

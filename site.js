@@ -1,10 +1,10 @@
 (function () {
   const params = new URLSearchParams(window.location.search);
 
-  // OWNER STEP: App Store Connect provider id (the numeric "pt" campaign parameter).
-  // While empty, App Store links carry ct and mt but no pt, and campaign taps
-  // are not attributed in App Analytics. Digits only, for example "123456789".
-  const APP_STORE_PROVIDER_ID = "";
+  // App Store Connect provider id (the numeric "pt" campaign parameter), taken from
+  // a campaign link generated in App Analytics. Without it, App Store links carry
+  // ct and mt but no pt, and campaign taps are not attributed. Digits only.
+  const APP_STORE_PROVIDER_ID = "127845999";
 
   const GA_MEASUREMENT_ID = "G-ZT14P7S77B";
   const CAMPAIGN_FIELDS = ["source", "medium", "campaign", "content"];
